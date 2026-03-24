@@ -38,14 +38,17 @@ class ContinueTraceMiddleware
         $requestsLogEnabled = $this->requestsLogEnabled($request);
         $requestsLogLevel = $this->requestsLogLevel();
 
+        $requestLogDetails = [
+            'method' => $request->method(),
+            'url' => $request->fullUrl(),
+            'client_ip' => $request->ip(),
+        ];
+
         if ($requestsLogEnabled) {
             Log::log(
                 $requestsLogLevel,
                 'Request started',
-                [
-                    'method' => $request->method(),
-                    'url' => $request->fullUrl(),
-                ],
+                $requestLogDetails,
             );
         }
 
@@ -55,10 +58,7 @@ class ContinueTraceMiddleware
             Log::log(
                 $requestsLogLevel,
                 'Request ended',
-                [
-                    'method' => $request->method(),
-                    'url' => $request->fullUrl(),
-                ],
+                $requestLogDetails,
             );
         }
 
